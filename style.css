@@ -1,0 +1,250 @@
+/* ======================================================
+   ESTILOS GENERALES
+   ====================================================== */
+:root {
+    --color-principal: #005f73;
+    --color-secundario: #0a9396;
+    --color-fondo: #f5f7fa;
+    --color-texto: #333;
+    --color-acento: #94d2bd;
+    --color-error: #d62828;
+    --color-exito: #008000;
+    --radio: 12px;
+    --sombra: 0 4px 10px rgba(0, 0, 0, 0.1);
+    --transicion: all 0.3s ease-in-out;
+    --fuente: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    font-family: var(--fuente);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ======================================================
+   ESTRUCTURA DE SECCIONES
+   ====================================================== */
+.seccion {
+    background: white;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    transition: var(--transicion);
+}
+
+.seccion:hover {
+    transform: translateY(-3px);
+}
+
+/* ======================================================
+   TÍTULOS
+   ====================================================== */
+.seccion h1 {
+    color: var(--color-principal);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-acento);
+    padding-bottom: 0.5rem;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+/* ======================================================
+   FORMULARIOS GENERALES
+   ====================================================== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"],
+input[type="number"] {
+    padding: 0.7rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: var(--radio);
+    font-size: 1rem;
+    width: 100%;
+    transition: var(--transicion);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: var(--color-secundario);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.2);
+}
+
+input[type="submit"],
+button {
+    background: var(--color-principal);
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: var(--radio);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: var(--transicion);
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background: var(--color-secundario);
+}
+
+/* ======================================================
+   MENSAJES DE RESULTADO
+   ====================================================== */
+.resultado,
+.resultado-dni,
+.resultado-luces {
+    background: var(--color-acento);
+    color: var(--color-texto);
+    padding: 1rem;
+    border-radius: var(--radio);
+    font-weight: bold;
+    text-align: center;
+    box-shadow: var(--sombra);
+    margin-top: 1rem;
+}
+
+.mensaje {
+    background: #eee;
+    color: #555;
+    padding: 1rem;
+    border-radius: var(--radio);
+    text-align: center;
+}
+
+.error {
+    background: var(--color-error);
+    color: white;
+    padding: 1rem;
+    border-radius: var(--radio);
+    text-align: center;
+}
+
+/* ======================================================
+   MENÚ SEMANAL
+   ====================================================== */
+.menu-lista {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+.menu-lista li {
+    background: #e6f2f1;
+    margin: 0.5rem 0;
+    padding: 0.8rem;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+/* ======================================================
+   CALCULADORA – CAMPOS Y OPERACIONES EN UNA MISMA LÍNEA
+   ====================================================== */
+.inputs-y-operaciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Se adapta en pantallas pequeñas */
+    gap: 1.5rem;
+}
+
+.inputs-calculadora {
+    display: flex;
+    gap: 1rem;
+}
+
+.inputs-calculadora input {
+    width: 130px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: var(--radio);
+    font-size: 1rem;
+    transition: var(--transicion);
+}
+
+.inputs-calculadora input:focus {
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.2);
+    outline: none;
+}
+
+/* Radio buttons */
+.operaciones {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.operaciones label {
+    background: #e6f2f1;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    cursor: pointer;
+    transition: var(--transicion);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.operaciones label:hover {
+    background: var(--color-acento);
+}
+
+/* Botón de Calcular centrado */
+form[action="resultado.php"] input[type="submit"] {
+    align-self: center;
+    margin-top: 1rem;
+    width: 180px;
+}
+
+/* ======================================================
+   SIMULADOR DE LUCES
+   ====================================================== */
+.resultado-luces p {
+    background: white;
+    padding: 0.5rem;
+    border-radius: var(--radio);
+    margin-top: 0.5rem;
+}
+
+/* ======================================================
+   RESPONSIVE
+   ====================================================== */
+@media (max-width: 600px) {
+    .seccion {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .inputs-calculadora {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .inputs-y-operaciones {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .operaciones {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    form[action="resultado.php"] input[type="submit"] {
+        width: 100%;
+    }
+}
